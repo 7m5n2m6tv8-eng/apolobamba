@@ -161,7 +161,7 @@ Fuentes de contraste (cap. 9 y Annex E del trabajo): track de Gallotrekk en Wiki
 
 34. **#35** · Entrega 02 (30/11/2026): dossier técnico del guía de 17 páginas (`tools/dossier_guia.js`, `dossiers/Apolobamba_Dossier_Tecnic_Guia.pdf`) enlazado en `treball.html`; en el trabajo escrito, directorio de emergencia y formato del mensaje del inReach en el Annex B, referencia en el cap. 10, fila nueva en el Annex C y fuentes [R16]–[R18] en el Annex E (sigue en 70 págs.; bloques, formularios y buscador regenerados).
 
-35. **#36**: la web y el PDF del repositorio ya no dicen «Entrega 02» (solo la copia para el Classroom con `--entrega`).
+35. **#36 y #37**: «Entrega 02» ya no aparece en la web, el PDF del dossier del repositorio ni el trabajo escrito (Annex C); solo en la copia para el Classroom (`--entrega`).
 
 ## Pendiente
 
