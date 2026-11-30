@@ -159,7 +159,7 @@ Fuentes de contraste (cap. 9 y Annex E del trabajo): track de Gallotrekk en Wiki
 33. **#34**: presentación de Orientación (diapositiva «Cartografia» y guion): el atlas lleva también la cuadrícula UTM 19 S cada 1 km y la declinación. El resto de la presentación ya era coherente con el atlas regenerado (horarios, días 5 y 8, día 7 y azimut de la niebla).
 
 
-34. **Entrega 02** (30/11/2026): dossier técnico del guía de 17 páginas (`tools/dossier_guia.js`, `dossiers/Apolobamba_Dossier_Tecnic_Guia.pdf`) enlazado en `treball.html`; en el trabajo escrito, directorio de emergencia y formato del mensaje del inReach en el Annex B, referencia en el cap. 10, fila nueva en el Annex C y fuentes [R16]–[R18] en el Annex E (sigue en 70 págs.; bloques, formularios y buscador regenerados).
+34. **#35** · Entrega 02 (30/11/2026): dossier técnico del guía de 17 páginas (`tools/dossier_guia.js`, `dossiers/Apolobamba_Dossier_Tecnic_Guia.pdf`) enlazado en `treball.html`; en el trabajo escrito, directorio de emergencia y formato del mensaje del inReach en el Annex B, referencia en el cap. 10, fila nueva en el Annex C y fuentes [R16]–[R18] en el Annex E (sigue en 70 págs.; bloques, formularios y buscador regenerados).
 
 ## Pendiente
 
