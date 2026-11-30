@@ -23,7 +23,7 @@ Contexto para seguir trabajando en este repositorio. Léelo entero antes de toca
    - Documentos del cliente (ficha, preparación, plan de entrenamiento, libreta de ruta y encuesta, en 4 idiomas) → `node tools/client_docs.js`.
    - Rutas de los planes B y C → `python3 tools/gpx.py` (GPX en `dossiers/gpx/`).
    - Presentaciones → editar `tools/presentacions.py` y ejecutar `python3 tools/presentacions.py`.
-   - Dossier técnico del guía (Entrega 02) → `node tools/dossier_guia.js` (regenera `dossiers/Apolobamba_Dossier_Tecnic_Guia.pdf` con los datos de `content.js`, el track y los mapas de `assets/maps/`). Las horas límite y decisiones de cada punto y los textos de riesgos, emergencia y directorio están dentro del script: si cambian en el trabajo, cambiarlos también ahí. Copia para el Classroom: `node tools/dossier_guia.js --entrega <carpeta>` (PDF `Pimentel_Izan_Entrega_02_Guia.pdf` y los GPX con los nombres de la entrega; no se guarda en el repositorio).
+   - Dossier técnico del guía (Entrega 02) → `node tools/dossier_guia.js` (regenera `dossiers/Apolobamba_Dossier_Tecnic_Guia.pdf`, sin la mención «Entrega 02», con los datos de `content.js`, el track y los mapas de `assets/maps/`). Las horas límite y decisiones de cada punto y los textos de riesgos, emergencia y directorio están dentro del script: si cambian en el trabajo, cambiarlos también ahí. Copia para el Classroom: `node tools/dossier_guia.js --entrega <carpeta>` (PDF `Pimentel_Izan_Entrega_02_Guia.pdf` y los GPX con los nombres de la entrega; no se guarda en el repositorio).
    - **Siempre, al final:** `python3 tools/stamp.py` (actualiza `version.txt`, los `?v=` y la versión de la caché de la app del guía en `guia/sw.js`, para que el móvil cargue la versión nueva).
 3. No hay dependencias ni build: es una web estática. Para probarla: `python3 -m http.server`. Revisa en móvil (390 px) y escritorio, en **ca, es, en y fr**, sin errores de consola ni enlaces rotos. La app `guia/` se prueba aparte.
 4. **Trabajo escrito:** se edita `dossiers/Apolobamba_TD2_Treball_Complet.docx` y se exporta a PDF con el **mismo nombre**. Si cambia algún bloque, se regeneran los PDF de los bloques 01–06 y se actualiza el buscador (`modules.json`). **Nunca renombres archivos de `dossiers/`**, porque la web los enlaza.
@@ -160,6 +160,8 @@ Fuentes de contraste (cap. 9 y Annex E del trabajo): track de Gallotrekk en Wiki
 
 
 34. **#35** · Entrega 02 (30/11/2026): dossier técnico del guía de 17 páginas (`tools/dossier_guia.js`, `dossiers/Apolobamba_Dossier_Tecnic_Guia.pdf`) enlazado en `treball.html`; en el trabajo escrito, directorio de emergencia y formato del mensaje del inReach en el Annex B, referencia en el cap. 10, fila nueva en el Annex C y fuentes [R16]–[R18] en el Annex E (sigue en 70 págs.; bloques, formularios y buscador regenerados).
+
+35. **#36**: la web y el PDF del repositorio ya no dicen «Entrega 02» (solo la copia para el Classroom con `--entrega`).
 
 ## Pendiente
 

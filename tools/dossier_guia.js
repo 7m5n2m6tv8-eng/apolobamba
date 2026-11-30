@@ -94,7 +94,7 @@ const sec = (n, t) => `<h1><span>${n}</span>${t}</h1>`;
 
 // Portada
 html += `<section class="cover">
-<div class="kicker">TD2 Mitja Muntanya · Treball final de planificació d’itineraris · Entrega 02</div>
+<div class="kicker">TD2 Mitja Muntanya · Treball final de planificació d’itineraris${ENTREGA ? ' · Entrega 02' : ''}</div>
 <div class="ttl">Dossier tècnic del guia</div>
 <div class="sub">Travessa Pelechuco → Charazani · Serralada d’Apolobamba (Bolívia)</div>
 <div class="sub2">Andes Wild Trek · Apolobamba</div>
@@ -426,7 +426,7 @@ const GPX_FILES = [['Apolobamba_Ruta_Principal.gpx', 'Pimentel_Izan_E02_01_Ruta_
   });
   await page.pdf({ path: target, format: 'A4', printBackground: true, displayHeaderFooter: true,
     headerTemplate: '<div style="font-size:6.5pt;color:#7a8891;width:100%;padding:0 14mm;font-family:DejaVu Sans,Arial">Andes Wild Trek · Apolobamba · Dossier tècnic del guia</div>',
-    footerTemplate: '<div style="font-size:6.5pt;color:#7a8891;width:100%;padding:0 14mm;display:flex;justify-content:space-between;font-family:DejaVu Sans,Arial"><span>Izan Pimentel Pérez · Entrega 02 · ' + DATE + '</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
+    footerTemplate: '<div style="font-size:6.5pt;color:#7a8891;width:100%;padding:0 14mm;display:flex;justify-content:space-between;font-family:DejaVu Sans,Arial"><span>Izan Pimentel Pérez' + (ENTREGA ? ' · Entrega 02' : '') + ' · ' + DATE + '</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
     margin: { top: '16mm', bottom: '16mm', left: '14mm', right: '14mm' } });
   await browser.close();
   console.log(path.relative(ROOT, target));
