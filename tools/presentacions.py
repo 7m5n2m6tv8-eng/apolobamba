@@ -53,7 +53,7 @@ table.s td:first-child{width:17%}table.s td:last-child{white-space:normal;width:
 .dafo .f{background:var(--forest);color:var(--cream)}.dafo .f i{color:var(--gold)}.dafo .d{background:#efe3c8}.dafo .d i{color:#8a6a2a}.dafo .o{background:#dfe6d6}.dafo .o i{color:#4f6b45}.dafo .a{background:#f2ddd3}.dafo .a i{color:#9a4a2e}
 .rt{display:grid;grid-template-columns:1fr 2fr 1fr;border-radius:.5em;overflow:hidden;font-size:1em;margin-top:.4em}.rt div{padding:1.1em 1em;display:flex;flex-direction:column;gap:.2em}.rt .v{background:#3b4a44;color:#fff}.rt .p{background:var(--forest);color:var(--cream)}.rt span{font-size:.82em;opacity:.85}
 .cols.c4{grid-template-columns:repeat(4,1fr);gap:2%;flex:none}.cols.c4 .card+.card{margin-top:0}
-.pp{align-self:center}.pp p{font-size:.62em;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8a7a4e;margin:0 0 .5em}.pp div{border-left:.2em solid var(--gold);padding:.15em 0 .15em .7em;margin-bottom:.7em}.pp b{display:block;font-size:.85em}.pp small{display:block;font-size:.72em;color:var(--muted);line-height:1.35}
+.pp{align-self:center}.pp.lg{align-self:start}.pp.lg b{font-size:1.05em}.pp.lg small{font-size:.85em}.pp.lg div{margin-bottom:.9em}.pp p{font-size:.62em;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8a7a4e;margin:0 0 .5em}.pp div{border-left:.2em solid var(--gold);padding:.15em 0 .15em .7em;margin-bottom:.7em}.pp b{display:block;font-size:.85em}.pp small{display:block;font-size:.72em;color:var(--muted);line-height:1.35}
 .cyc{width:100%;height:100%;font-family:Inter,system-ui,sans-serif}.cyc a{cursor:pointer}.cyc .st:hover circle{filter:brightness(1.15)}.cyc .nm{fill:#fff;font:700 22px Georgia,serif}.cyc .t{font-size:18px;font-weight:700;fill:#1c2b26}.cyc .s{font-size:12px;font-weight:600;fill:#8a7a4e}.cyc .l{font-size:14px;fill:#5b6b64}.cyc .c1{font:400 30px Georgia,serif;fill:#163e33}.cyc .lg{font-size:12px;font-weight:700;fill:#fff}
 .subj{display:inline-block;align-self:flex-start;font-size:.6em;letter-spacing:.12em;text-transform:uppercase;font-weight:700;border:1px solid var(--gold);color:var(--gold);border-radius:2em;padding:.45em 1em;margin-bottom:1.2em}
 """
@@ -384,7 +384,7 @@ def cycle_svg():
         else:           ty = ly - 22
         out.append(f'<a href="#{s}"><g class="st"><circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{_COL[ph]}"/>'
                    f'<text x="{x:.1f}" y="{y + 7:.1f}" text-anchor="middle" class="nm">{i + 1}</text>'
-                   f'<text x="{lx:.1f}" y="{ty + 14:.1f}" text-anchor="{anc}" class="t">{t} <tspan class="s">· diap. {s}</tspan></text>'
+                   f'<text x="{lx:.1f}" y="{ty + 14:.1f}" text-anchor="{anc}" class="t">{t}</text>'
                    f'<text x="{lx:.1f}" y="{ty + 31:.1f}" text-anchor="{anc}" class="l">{l1}</text>'
                    f'<text x="{lx:.1f}" y="{ty + 47:.1f}" text-anchor="{anc}" class="l">{l2}</text></g></a>')
     out.append('</svg>')
@@ -401,11 +401,57 @@ O_CIC = ('Per acabar, l’entorn laboral: el cicle de treball de l’empresa. Ca
          '<div><b>Gestoria i assessoria</b><small>Fiscalitat, condicions i garanties</small></div></div></div>',
          'Bloc 03 · entorn laboral · cicle del servei', False)
 
-_ORDER = [('COV', O_COVER), ('IDX', O_IDX), ('IDE', O_IDEA),
-          ('EMP', O_EMP), ('LEG', O_LEG), ('CON', O_CON),
-          ('CLI', O_CLI), ('DAF', O_DAFO), ('MKT', O_MKT),
-          ('PRG', O_PRG), ('LOG', O_LOG), ('RSK', O_RSK), ('PRE', O_PRE),
-          ('CND', O_CND), ('DIN', O_DIN), ('AVA', O_AVA),
+# ───────────── Versió de 10 minuts: 12 diapositives (sense índex) ─────────────
+_n = lambda e, notes: (notes,) + tuple(e[1:])
+O_COVER = _n(O_COVER, 'Bon dia. Soc l’Izan Pimentel i us presento Andes Wild Trek: una travessa guiada de sis jornades a l’Apolobamba, a Bolívia, venuda des de Catalunya. Ho explico en cinc blocs, els de l’assignatura: normativa, màrqueting, logística i pressupost, metodologia i entorn laboral.')
+
+O_LEG = (('Primer, la normativa. El model és una agència organitzadora de viatges combinats: soc autònom a Catalunya, venc el paquet en nom propi i un operador bolivià presta els serveis locals. Cal alta al 036 i al RETA, l’epígraf 755.2 d’agències, declaració responsable i garantia d’insolvència, i RC i assegurança amb rescat. Soc titular del TD2 i inscrit al ROPEC, però no habilita per a terreny tècnic d’alta muntanya ni val a Bolívia: allà hi ha l’operador local i el permís del SERNAP. Amb neu dura o gel al pas, no es creua.',)
+         + (O_LEG[1].replace('<h2>Marc legal: què cal i en quin punt som.</h2>',
+            '<h2>Marc legal: què cal i en quin punt som.</h2><p class="mini" style="margin:-.6em 0 .5em"><b>Model:</b> agència organitzadora de viatges combinats · titular autònom a Catalunya · operador bolivià com a proveïdor · venda del paquet en nom propi.</p>'),)
+         + tuple(O_LEG[2:]))
+O_CON = _n(O_CON, 'Amb el client signem un contracte de viatge combinat, segons el llibre quart de la llei de consumidors: serveis, preu total, mínim de vuit i màxim de tretze, cancel·lacions i drets del viatger. Les condicions: 2.700 euros fins a noranta dies abans, senyal del trenta per cent i la resta quaranta-cinc dies abans, garantia de sortida i una escala de cancel·lació. Les dades de salut, amb consentiment explícit. Tot és una proposta pendent de validar amb assessoria.')
+O_CLI = _n(O_CLI, 'Màrqueting. El públic: senderistes d’uns vint-i-cinc a cinquanta-cinc anys, del Pirineu i de clubs, amb travesses de diversos dies, que volen aprendre i conviure, no fer un cim. El nivell, en quatre indicadors: físic alt, tècnica baixa, altitud molt alta i aïllament alt. I requisits concrets: una travessa prèvia de tres dies o més i aguantar vuit o nou hores amb mil metres dos dies seguits. Abans de reservar, conversa prèvia i revisió amb medicina del viatge.')
+O_DAFO = (('La DAFO, amb una resposta per a cada factor. Fortalesa: el relat, el grup reduït i la preparació. Debilitat: marca nova i costos sense tancar. Oportunitat: clubs i interès per rutes alternatives. Amenaça: altitud, meteo, accessos i costos. El mercat és Catalunya i la resta d’Espanya. I la comunicació: web amb QR, el flyer i una campanya de vuit setmanes a Instagram per arribar a vuit reserves, dient només el que es pot acreditar.',)
+          + (O_DAFO[1].replace('<b>La diferència:</b> preparació des d’aquí, guiatge TD2 i guia local.</p>',
+             '<b>La diferència:</b> preparació des d’aquí, guiatge TD2 i guia local.<br><b>Comunicació:</b> web amb QR, flyer i campanya de 8 setmanes a Instagram i clubs → objectiu 8 reserves, dient només el que es pot acreditar.</p>').replace('Màrqueting · DAFO i mercat', 'Màrqueting · DAFO, mercat i comunicació'),)
+          + tuple(O_DAFO[2:]))
+O_LOG = ('Logística. Onze dies: tres a La Paz per aclimatar-nos, un de trasllat en 4×4 d’unes dotze hores, sis jornades a peu amb mules per a les càrregues i el retorn, més dos dies de reserva sense cost addicional. A Curva sempre hi ha una recollida contractada. Qui porta què: el client, el seu material personal; jo, la cartografia, el GPS, l’inReach i la farmaciola; l’operador, tendes, cuina, menjar i mules; i la coordinació, el transport, les assegurances i els permisos.',
+         '<p class="k">00 · Logística · programa i recursos</p><h2>Onze dies, dos de reserva, i qui porta què.</h2>'
+         '<img src="assets/pres-calendari.png" alt="Calendari del programa" style="width:100%;max-height:30%;object-fit:contain">'
+         '<p class="mini" style="margin:.5em 0 .9em">4×4 La Paz → Pelechuco ≈12 h · 6 jornades a peu amb mules, 53,4 km · tornada des de Charazani 7–8 h · recollida a Curva sempre contractada.</p>'
+         '<div class="cols c4">'
+         '<div class="card"><b>Participant</b><small>Botes provades, capes tèrmiques, impermeable, frontal, sac per a la mínima del camp i medicació personal.</small></div>'
+         '<div class="card"><b>Guia principal</b><small>Cartografia impresa i offline, brúixola, GPS, Garmin inReach, farmaciola i registre.</small></div>'
+         '<div class="card"><b>Operador local</b><small>Guia local, tendes, cuina i combustible, alimentació, tractament d’aigua, mules i arriers.</small></div>'
+         '<div class="card"><b>Coordinació</b><small>Transport i conductors, assegurances, permisos, campaments i contacte extern.</small></div></div>',
+         'Bloc 03 · cap. 4', False)
+O_RSK = _n(O_RSK, 'Els sis riscos principals i què fem. Altitud: aclimatació a La Paz i, amb símptomes, no es puja a dormir més amunt. Neu o gel al pas: hora límit a les 14.40 i, si no, dia de reserva o pla C. Carreteres: consulta 48 i 24 hores abans. Aigua: només de fonts per sobre de les mines. Aïllament: Garmin inReach i assegurança amb rescat. Permisos: el del SERNAP es resol abans de sortir.')
+O_PRE = _n(O_PRE, 'El pressupost. Amb vuit clients, el grup mínim, la sortida costa 17.245 euros, amb un deu per cent de contingència; els guies hi són com a cost. Per tenir un vint per cent de marge, el preu és de 2.700 euros. Amb sis o set clients no s’hi arriba, i per això el mínim és vuit. A partir de deu s’afegeix un guia de suport. Inclou guiatge, transport, àpats, allotjament i assegurança; no inclou els vols ni l’equip personal.')
+O_MET = ('Metodologia. Tres funcions: el guia principal fa el briefing, porta el ritme i decideix; el guia local coneix el sector i les comunitats; i el tancament fa el recompte. Cada dia igual: briefing, ritme de grup, reagrupaments i revisió al vespre. I tres dinàmiques curtes, en moments tranquils: el mapa humà a La Paz, Històries del camí i Detectius del paisatge. Tot el kit pesa 145 grams. El dia del Pas Sunchulli no hi ha tallers: només caminar.',
+         '<p class="k">00 · Metodologia · conducció i dinàmiques</p><h2>Qui fa què, i aprendre caminant.</h2><div class="cols">'
+         '<div class="pp lg"><p>Conducció del grup</p>'
+         '<div><b>Guia principal</b><small>Briefing, ritme, registre i decisió final d’aturar o modificar</small></div>'
+         '<div><b>Guia local</b><small>Sector, comunitats, acampada i alternatives</small></div>'
+         '<div><b>Tancament</b><small>Recompte i avís si algú es queda enrere · suport a partir de 10 clients</small></div>'
+         '<div><b>Cada dia igual</b><small>Briefing · ritme de grup · reagrupaments · revisió al vespre</small></div></div>'
+         '<div class="pp lg"><p>Tres dinàmiques · kit de 145 g</p>'
+         '<div><b>El mapa humà</b><small>Dia 1, La Paz · 20–25 min · noms i expectatives</small></div>'
+         '<div><b>Històries del camí</b><small>Pelechuco o Hilo Hilo · 25–30 min · relat cooperatiu</small></div>'
+         '<div><b>Detectius del paisatge</b><small>Dia 9 · 15–20 min · llegir el relleu i situar-lo al mapa</small></div>'
+         '<p class="band" style="font-size:1em;text-transform:none;letter-spacing:0;color:var(--cream);font-weight:400">Dia 7, Pas Sunchulli: sense tallers, només caminar.</p></div></div>',
+         'Bloc 04 · cap. 8', False)
+O_CIC = _n(O_CIC, 'Entorn laboral: el cicle de treball. Cada sortida és una volta de vuit passos. Abans: oferta, difusió, venda, cobrament i preparació. Durant: l’execució. Després: l’enquesta i l’autoavaluació en 72 hores i un pla de millora en set dies, que ajusta la sortida següent. A la dreta, qui hi treballa: jo com a autònom, l’operador i el guia local, el guia de suport i la gestoria.')
+
+_STEPS[1] = ('Difusió', 'Web amb QR, flyer', 'Instagram · 8 setmanes', '§DAF§', 'ab')
+_STEPS[4] = ('Preparació', 'Operador, guia local', 'permisos i expedient', '§LOG§', 'ab')
+_STEPS[5] = ('Execució', '11 + 2 dies', 'conducció i plans B i C', '§MET§', 'du')
+O_CIC = (O_CIC[0], re.sub(r'<div class="fit"><svg class="cyc".*?</svg></div>', lambda m: '<div class="fit">' + cycle_svg() + '</div>', O_CIC[1], flags=re.S)) + tuple(O_CIC[2:])
+
+_ORDER = [('COV', O_COVER),
+          ('LEG', O_LEG), ('CON', O_CON),
+          ('CLI', O_CLI), ('DAF', O_DAFO),
+          ('LOG', O_LOG), ('RSK', O_RSK), ('PRE', O_PRE),
+          ('MET', O_MET), ('AVA', O_AVA),
           ('CIC', O_CIC), ('FIN', O_FIN)]
 _num = {k: str(i) for i, (k, _) in enumerate(_ORDER, 1)}
 _sub = lambda s: re.sub(r'§(\w+)§', lambda m: _num[m.group(1)], s)
@@ -483,7 +529,7 @@ body{overflow:auto}.pick{min-height:100%;display:flex;flex-direction:column;just
 .back{margin-top:30px;color:var(--gold);font-weight:600;text-decoration:none;font-size:14px}
 @media(max-width:700px){.two{grid-template-columns:1fr}}
 """) + """<main class="pick"><p class="k">Treball TD2 · Andes Wild Trek · Apolobamba</p><h1>Presentacions</h1>
-<p>Una presentació per assignatura, d’uns 15 minuts cadascuna. Dins de la presentació: fletxes o clic per avançar, tecla N per al guió i botó de pantalla completa.</p>
+<p>Una presentació per assignatura, d’uns 10 a 15 minuts cadascuna. Dins de la presentació: fletxes o clic per avançar, tecla N per al guió i botó de pantalla completa.</p>
 <div class="two">
 <a href="presentacio-organitzacio.html"><span>Assignatura 1</span><b>Organització d’activitats de muntanya · Escola de senderisme</b><small>Cinc blocs: normativa, màrqueting (públic, DAFO, mercat i comunicació), logística i pressupost, metodologia i entorn laboral amb el cicle de treball.</small><em>""" + f'{len(ORG)} diapositives →' + """</em></a>
 <a href="presentacio-orientacio.html"><span>Assignatura 2</span><b>Orientació, cartografia i planificació</b><small>Zona i fonts, atles cartogràfic, jornades, càlcul d’horaris i de llum, aclimatació, punts de decisió, meteorologia, plans B i C i eines de navegació.</small><em>""" + f'{len(ORI)} diapositives →' + """</em></a>
