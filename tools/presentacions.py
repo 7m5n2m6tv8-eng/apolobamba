@@ -52,6 +52,7 @@ table.s td:first-child{width:17%}table.s td:last-child{white-space:normal;width:
 .dafo{display:grid;grid-template-columns:1fr 1fr;gap:.6em;flex:1;min-height:0}.dafo div{border-radius:.5em;padding:.8em 1em;display:flex;flex-direction:column;gap:.3em}.dafo i{font-style:normal;font-size:.68em;letter-spacing:.14em;text-transform:uppercase;font-weight:700}.dafo b{font-size:.95em;line-height:1.3;font-weight:600}.dafo small{font-size:.8em;line-height:1.35}
 .dafo .f{background:var(--forest);color:var(--cream)}.dafo .f i{color:var(--gold)}.dafo .d{background:#efe3c8}.dafo .d i{color:#8a6a2a}.dafo .o{background:#dfe6d6}.dafo .o i{color:#4f6b45}.dafo .a{background:#f2ddd3}.dafo .a i{color:#9a4a2e}
 .rt{display:grid;grid-template-columns:1fr 2fr 1fr;border-radius:.5em;overflow:hidden;font-size:1em;margin-top:.4em}.rt div{padding:1.1em 1em;display:flex;flex-direction:column;gap:.2em}.rt .v{background:#3b4a44;color:#fff}.rt .p{background:var(--forest);color:var(--cream)}.rt span{font-size:.82em;opacity:.85}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:.6em}.kpi div{border-top:.15em solid var(--gold);padding-top:.4em}.kpi b{display:block;font:400 2.1em/1 var(--serif);color:var(--forest)}.kpi span{font-size:.78em;color:var(--muted)}
 .cols.c4{grid-template-columns:repeat(4,1fr);gap:2%;flex:none}.cols.c4 .card+.card{margin-top:0}
 .pp{align-self:center}.pp.lg{align-self:start}.pp.lg b{font-size:1.05em}.pp.lg small{font-size:.85em}.pp.lg div{margin-bottom:.9em}.pp p{font-size:.62em;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8a7a4e;margin:0 0 .5em}.pp div{border-left:.2em solid var(--gold);padding:.15em 0 .15em .7em;margin-bottom:.7em}.pp b{display:block;font-size:.85em}.pp small{display:block;font-size:.72em;color:var(--muted);line-height:1.35}
 .cyc{width:100%;height:100%;font-family:Inter,system-ui,sans-serif}.cyc a{cursor:pointer}.cyc .st:hover circle{filter:brightness(1.15)}.cyc .nm{fill:#fff;font:700 22px Georgia,serif}.cyc .t{font-size:18px;font-weight:700;fill:#1c2b26}.cyc .s{font-size:12px;font-weight:600;fill:#8a7a4e}.cyc .l{font-size:14px;fill:#5b6b64}.cyc .c1{font:400 30px Georgia,serif;fill:#163e33}.cyc .lg{font-size:12px;font-weight:700;fill:#fff}
@@ -521,6 +522,109 @@ ORI = [
   'Web: ' + WEB, True),
 ]
 
+# ───────────── Orientació: dos blocs (per al client i per al guia), 12 diapositives per a 10 minuts ─────────────
+def _ori_find(txt):
+    for e in ORI:
+        if txt in e[1]:
+            return e
+    raise KeyError(txt)
+
+_LV = re.search(r'<div class="lv">.*?</small></div></div>', _org_find('És per a tu?')[1], re.S).group(0)
+_O_DEC = _ori_find('Hores límit escrites abans de sortir.')
+_O_FIN = _ori_find('Planificada al detall, pendent de trepitjar.')
+_O_COV = _ori_find('class="bg"')
+
+R_COV = ('Bon dia. Soc l’Izan Pimentel i us presento la travessa Pelechuco–Charazani, a l’Apolobamba. Ho faig en dues parts: primer, com la viuria un client; després, com la planifica i la condueix el guia.',) + tuple(_O_COV[1:])
+
+R_C1 = ('Us proposo sis dies a peu per l’Apolobamba, a Bolívia: de Pelechuco a Charazani, dins d’una àrea protegida, entre pastors, llacunes i la cultura kallawaya. Són uns cinquanta-tres quilòmetres, unes sis o set hores de mitjana per dia, cinc nits en tenda i un pas a més de cinc mil metres, el Pas Sunchulli. Anem en grup reduït, amb un guia de muntanya i un guia local, i les mules porten les càrregues.',
+        '<p class="k">00 · Per al client · la travessa</p><h2>Sis dies a peu per l’Apolobamba.</h2><div class="cols" style="grid-template-columns:1fr 1fr">'
+        '<div class="fit"><img src="assets/apolobamba-range-small.webp" alt="Serralada d’Apolobamba"></div>'
+        '<div><div class="kpi"><div><b>6</b><span>jornades a peu</span></div><div><b>53 km</b><span>de Pelechuco a Charazani</span></div><div><b>5.032 m</b><span>Pas Sunchulli, el punt més alt</span></div><div><b>5 nits</b><span>en tenda, entre 4.000 i 4.700 m</span></div></div>'
+        '<ul style="margin-top:.8em"><li>Àrea protegida, pastors i cultura kallawaya</li><li>Grup de 8–13, guia de muntanya i guia local</li><li>Les mules porten les càrregues: tu, la motxilla de dia</li></ul></div></div>',
+        'Bolívia · ANMI Apolobamba', False)
+
+R_C2 = ('És per a tu? És exigent físicament i sobretot per l’altitud, però tècnicament fàcil: sender i pista, sense grimpar. Demanem una travessa prèvia de tres dies o més i poder caminar vuit o nou hores amb mil metres de desnivell dos dies seguits. L’altitud la treballem amb calma: tres dies a La Paz i, a la travessa, mai pugem gaire de cop on dormim; la nit d’Hilo Hilo és més baixa per preparar el pas. Si algú té símptomes, no puja a dormir més amunt.',
+        '<p class="k">00 · Per al client · nivell i altitud</p><h2>És per a tu? I com ens aclimatem.</h2>' + _LV +
+        '<div class="cols" style="grid-template-columns:1.3fr .7fr;align-items:center;grid-template-rows:minmax(0,1fr)"><div class="fit"><img src="assets/pres-altitud.png" alt="On dormim cada nit"></div>'
+        '<div><div class="card"><b>Requisits</b><small>Una travessa prèvia de 3 dies o més · 8–9 h amb ≈1.000 m dos dies seguits · revisió amb medicina del viatge.</small></div><div class="card"><b>Aclimatació</b><small>3 dies a La Paz · nit més baixa a Hilo Hilo abans del pas · amb símptomes no es puja a dormir.</small></div></div></div>',
+        'Fitxa del client · CDC Yellow Book 2026', False)
+
+_JT = ('<table class="c"><tr><th>Dia</th><th>Jornada</th><th>Hores</th><th>Nit</th></tr>'
+       '<tr><td>5</td><td>Pelechuco → Campament 1</td><td>6–8</td><td>Tenda · 4.168 m</td></tr>'
+       '<tr><td>6</td><td>Campament 1 → Hilo Hilo</td><td>2–3</td><td>Tenda · 4.010 m</td></tr>'
+       '<tr class="w"><td>7</td><td>Hilo Hilo → Pas Sunchulli → Campament 2</td><td>7–9</td><td>Tenda · ≈4.500 m</td></tr>'
+       '<tr><td>8</td><td>Campament 2 → Incacancha (Mil Corbes)</td><td>5–7</td><td>Tenda · 4.060 m</td></tr>'
+       '<tr><td>9</td><td>Incacancha → Campament 3</td><td>4–6</td><td>Tenda · 4.171 m</td></tr>'
+       '<tr><td>10</td><td>Campament 3 → Charazani</td><td>8–9 h 30</td><td>Allotjament · 3.195 m</td></tr></table>')
+R_C3 = ('El programa són onze dies: tres a La Paz, un de trasllat a Pelechuco, sis jornades a peu i la tornada, més dos dies de reserva. Cada dia comença amb esmorzar i una explicació breu del recorregut; sortim a partir de les set i deu, caminem al ritme del grup amb parades, i arribem al camp abans de les quatre i quaranta, amb llum de sobres. El dia més llarg és l’últim, i el més dur, el del Pas Sunchulli.',
+        '<p class="k">00 · Per al client · el dia a dia</p><h2>Onze dies, i cada dia amb llum de sobres.</h2>'
+        '<p class="mini" style="margin-bottom:.5em"><b>Dies 1–3</b> La Paz, aclimatació · <b>Dia 4</b> trasllat a Pelechuco · <b>Dies 5–10</b> a peu · <b>Dia 11</b> tornada · <b>+2</b> dies de reserva</p>'
+        + _JT +
+        '<p class="mini" style="margin:.9em 0 .2em"><b>Un dia tipus</b> · esmorzar i explicació del dia · marxa al ritme del grup · arribada al camp, sopar i revisió</p>'
+        '<div class="tl"><div class="n" style="flex:59"></div><div class="d" style="flex:11"></div><div class="w" style="flex:570">Sortida 07.10 → arribada 16.40 · marxa amb parades</div><div class="g" style="flex:94">Llum de reserva</div><div class="n" style="flex:46"></div></div>',
+        'Programa del viatge', False)
+
+R_C4 = ('I si alguna cosa falla? Anem a la millor època, de mitjan juny a finals de juliol. Si el temps o la neu no deixen passar, tenim dos dies de reserva inclosos. Cada jornada té una alternativa, i com que molts trams van per pistes, gairebé sempre hi pot arribar un vehicle. Si el pas principal està tancat, hi ha una ruta alternativa completa, al mateix preu. I el guia porta un comunicador per satèl·lit i hi ha assegurança amb rescat.',
+        '<p class="k">00 · Per al client · si alguna cosa falla</p><h2>Sempre hi ha un pla B.</h2>'
+        '<p><b>La millor època: del 15 de juny al 31 de juliol</b></p><div class="months"><span>G</span><span>F</span><span>M</span><span>A</span><span class="ok">M</span><span class="best">J</span><span class="best">J</span><span class="risk">A</span><span class="ok">S</span><span>O</span><span>N</span><span>D</span></div>'
+        '<p class="mini">Fosc: recomanat · verd: possible · beix: risc de nevades fortes · gris: no.</p>'
+        '<div class="cols c4" style="margin-top:.8em">'
+        '<div class="card"><b>2 dies de reserva</b><small>Inclosos al preu, per si el temps o la neu no deixen passar.</small></div>'
+        '<div class="card"><b>Un pla B cada dia</b><small>Molts trams van per pistes: gairebé sempre hi pot arribar un vehicle.</small></div>'
+        '<div class="card"><b>Ruta alternativa</b><small>Si el pas principal està tancat, una altra travessa completa, al mateix preu.</small></div>'
+        '<div class="card"><b>Seguretat</b><small>Comunicador per satèl·lit, assegurança amb rescat i aigua de fonts segures.</small></div></div>',
+        'Fitxa del client · condicions', False)
+
+R_G1 = ('Ara, com guia. No he recorregut la ruta, i el treball ho diu. La base és el GPS de 2012, posat al dia amb fonts recents: OpenStreetMap mostra que un terç del camí ja és pista minera; relats de 2022 a 2025 confirmen el corredor i els passos; i sis operadors coincideixen en llocs i durades. Amb tot això he fet un atles de 11 làmines A3, amb quadrícula UTM 19 Sud cada quilòmetre i la declinació, unes 9,8 graus oest. No és carta oficial: la sèrie 1:50.000 de l’IGM la tinc pendent de contrastar.',
+        '<p class="k">00 · Per al guia · fonts i cartografia</p><h2>Una base de 2012, posada al dia, i un atles A3.</h2><div class="cols">'
+        '<div><table class="c"><tr><th>Font</th><th>Any</th><th>Què aporta</th></tr><tr><td>Track GPS (Wikiloc)</td><td>2012</td><td>Geometria i temps de pas</td></tr><tr><td>Relats de caminants</td><td>2022–2025</td><td>Corredor, Hilo Hilo i passos</td></tr><tr><td>OpenStreetMap i SRTM</td><td>2026</td><td>≈36 % del camí és pista minera; plans B i C</td></tr><tr><td>Sis operadors bolivians</td><td>nov. 2026</td><td>Llocs, cotes i durades</td></tr><tr><td>ABC (carreteres)</td><td>2025–2026</td><td>Talls i esllavissades</td></tr></table>'
+        '<p class="band" style="font-size:.82em">Confirmen que el disseny és versemblant; no substitueixen el reconeixement de camp.</p></div>'
+        '<div><div class="fit" style="height:auto;max-height:62%"><img src="assets/maps/jornada-7-ca.webp" alt="Làmina del dia 7"></div>'
+        '<p class="mini" style="margin-top:.5em">11 làmines A3 · OpenTopoMap · quadrícula UTM 19 S cada 1 km · declinació ≈ 9,8° O · mateix datum (WGS84) que el GPS i l’app · pendent de contrastar amb l’IGM 1:50.000.</p></div></div>',
+        'Bloc 06 · cap. 9–11 · Atles cartogràfic', False)
+
+R_G2 = ('Els horaris. El GPS de 2012 dona el temps d’una persona; per a un grup de vuit a tretze el multiplico per un factor d’1,1 a 1,6. L’etapa 2 sencera, set hores i disset el 2012, per a un grup són de nou i mitja a gairebé dotze: no cap en la llum, i per això la partim en dos dies amb nit a Hilo Hilo. La llum l’he calculada amb les equacions de la NOAA: vull ser al lloc segur noranta minuts abans de la posta. D’aquí surt la regla: sortida a partir de les 7.10 i arribada abans de les 16.40.',
+        '<p class="k">00 · Per al guia · horaris i llum</p><h2>Del temps d’una persona al d’un grup.</h2><div class="cols">'
+        '<div><table class="c"><tr><th>Jornada</th><th>2012</th><th>Grup</th><th>Factor</th></tr><tr><td>Dia 5</td><td>5 h 34</td><td>6–8 h</td><td>1,1–1,4</td></tr><tr><td>Dia 6</td><td>1 h 17</td><td>2–3 h</td><td>recuperació</td></tr><tr><td>Dia 7</td><td>6 h 00</td><td>7–9 h</td><td>1,2–1,5</td></tr><tr><td>Dia 8</td><td>4 h 29</td><td>5–7 h</td><td>1,1–1,6</td></tr><tr><td>Dia 9</td><td>2 h 32</td><td>4–6 h</td><td>1,6–2,4</td></tr><tr><td>Dia 10</td><td>5 h 57</td><td>8–9 h 30</td><td>1,3–1,6</td></tr><tr class="w"><td>Etapa 2 sencera</td><td>7 h 17</td><td>9 h 30–11 h 40</td><td>no cap</td></tr></table></div>'
+        '<div><div class="card"><b>Llum, juny de 2027 (NOAA, Pelechuco)</b><small>Sortida del sol 06.54–07.02 · posta ≈18.15 · lloc segur 90 min abans.</small></div><div class="card"><b>Hora límit de cada punt</b><small>16.40 menys el temps conservador fins al lloc segur següent.</small></div>'
+        '<div class="tl" style="margin-top:1em"><div class="n" style="flex:59"></div><div class="d" style="flex:11"></div><div class="w" style="flex:570">07.10 → 16.40 · 9 h 30</div><div class="g" style="flex:94">Reserva</div><div class="n" style="flex:46"></div></div><p class="mini">Dia tipus: 15 de juny de 2027</p></div></div>',
+        'Bloc 06 · cap. 9 i 10.1', False)
+
+R_G3 = ('Els punts de decisió. El dia 7, l’última mitja volta còmoda és a Agua buena 3 a les 13.40; si a les 14.40 no som al Pas Sunchulli, mitja volta i el 4×4 ens recull per la pista, i amb neu dura o gel no es creua. El dia 10, a la cruïlla de Curva a les 11.10, si anem justos, acabem a Curva amb vehicle, i la recollida es contracta sempre. I a cada punt segur comparo el temps per seguir i el de tornar, amb noranta minuts de reserva.',) + tuple(_O_DEC[1:])
+R_G3 = (R_G3[0], R_G3[1].replace('<p class="k">08 · Punts de decisió</p>', '<p class="k">00 · Per al guia · punts de decisió</p>')) + tuple(R_G3[2:])
+
+R_G4 = ('Meteo i navegació. La previsió es mira 48 i 24 hores abans, cada matí i abans de cada pas, amb dues fonts com a mínim, i es decideix amb la pitjor: SENAMHI, Windy al punt del pas, Meteoblue, Mountain-Forecast i el satèl·lit GOES; a la travessa, pel Garmin inReach. Si hi ha boira, es navega amb mètode: azimut i distància preparats, i cada punt es confirma amb cota, temps i azimut. A la brúixola s’hi suma la declinació, uns 9,8 graus. Si una dada no quadra, es torna al darrer punt segur.',
+        '<p class="k">00 · Per al guia · meteo i navegació</p><h2>Dues fonts, la pitjor mana; amb boira, mètode.</h2><div class="cols">'
+        '<div><table class="c"><tr><th>Font</th><th>Per a què</th></tr><tr><td>SENAMHI</td><td>Font oficial: pronòstic i avisos</td></tr><tr><td>Windy (ECMWF)</td><td>Pas Sunchulli: vent a 500 hPa, isoterma 0 °C</td></tr><tr><td>Meteoblue</td><td>Comparació de models</td></tr><tr><td>Mountain-Forecast</td><td>Vent i fred a la cota dels passos</td></tr><tr><td>Satèl·lit GOES</td><td>Tempestes que entren de l’Amazònia</td></tr><tr><td>Garmin inReach</td><td>Previsió durant la travessa</td></tr></table><p class="mini" style="margin-top:.5em">48 h i 24 h abans, cada matí i abans de cada pas crític. Es registra font, hora i decisió.</p></div>'
+        '<div><ol><li><b>Abans:</b> azimut i distància entre punts, a l’atles i al GPS</li><li><b>En marxa:</b> cota, temps i azimut a cada punt</li><li><b>Si no quadra:</b> parar, reagrupar, tornar al darrer punt segur</li></ol>' + FOG_CARD +
+        '<div class="card"><b>Declinació</b><small>≈ 9,8° O (NOAA, 20/06/2027): azimut magnètic = vertader + 9,8°.</small></div></div></div>',
+        'Bloc 06 · cap. 10 · annex E · Atles', False)
+
+R_G5 = ('Les alternatives. Cada jornada té un pla B: el dia 7, mitja volta i 4×4 per la pista; el dia 8, una baixada alternativa a les Mil Corbes pel sud del Pas 5 o nit a Quellwa Cota; el dia 10, final a Curva. I si abans de sortir el pas està tancat o hi ha conflicte miner, el pla C: quatre etapes per l’Akamani, sortint de Curva, amb un màxim de 4.661 metres. Tots tenen GPX; el pla C s’ha de reconèixer.',
+        '<p class="k">00 · Per al guia · plans B i C</p><h2>Un pla B cada dia i una ruta C completa.</h2><div class="cols">'
+        '<div><div class="card"><b>Dia 7 · Pas Sunchulli</b><small>Hora límit 14.40; si no, mitja volta i 4×4 per la pista Hilo Hilo–Sorapata. Amb neu dura o gel, no es creua.</small></div>'
+        '<div class="card"><b>Dia 8 · Mil Corbes</b><small>Baixada pel sud del Pas 5 (2,9 km, −600 m, ≈200 m sense cartografiar), nit a Quellwa Cota o tornada al Campament 2.</small></div>'
+        '<div class="card"><b>Dia 10 · Curva</b><small>Decisió a les 11.10; sense pont confirmat, final a Curva.</small></div>'
+        '<p class="mini" style="margin-top:.5em">≈36 % del camí per pistes mineres: sortida en vehicle gairebé sempre.</p></div>'
+        '<div><table class="c"><tr><th>Pla C</th><th>Recorregut</th><th>Km</th><th>Hores</th></tr><tr><td>C1</td><td>Curva → Cañisaya</td><td>5,2</td><td>2–3</td></tr><tr class="w"><td>C2</td><td>→ Pas d’Akamani (4.661 m) → Incacancha</td><td>10,0</td><td>6–8</td></tr><tr><td>C3</td><td>→ Pas Lorisani → Huayrapata</td><td>12,1</td><td>6–8</td></tr><tr><td>C4</td><td>→ Pas de Chatalayo → Charazani</td><td>7,3</td><td>4–5</td></tr></table>'
+        '<div class="card" style="margin-top:.6em"><b>Quan s’activa</b><small>Abans de sortir (pas tancat, conflicte miner, sense permisos) o des d’Incacancha. Mateix preu. Traçat OSM i SRTM (±10 %), per reconèixer.</small></div></div></div>',
+        'Bloc 06 · cap. 10.4–10.6 · GPX dels plans B i C', False)
+
+R_G6 = ('Les eines. La base és l’atles imprès i la brúixola; el GPS porta els GPX de tots els plans. Per al guia que hagi de portar la ruta hi ha el dossier tècnic, amb una pàgina per jornada, i una app que funciona sense cobertura: hora límit i decisió de cada punt, mapa desat, plans B i C i una pantalla SOS amb coordenades. Les emergències passen pel Garmin inReach: avís en arribar al camp, i si falta, el contacte extern actua als trenta i als seixanta minuts; el SOS va al centre de Garmin. Hi ha centres de salut a Pelechuco, Hilo Hilo, Curva i Charazani, i l’hospital d’Escoma.',
+        '<p class="k">00 · Per al guia · eines i emergència</p><h2>Mapa, brúixola, GPS, app i un pla d’emergència.</h2><div class="cols">'
+        '<div><div class="card"><b>Navegació</b><small>Atles A3 imprès i brúixola · GPS amb els GPX de la ruta i dels plans B i C · coordenades WGS84 i UTM 19 S.</small></div>'
+        '<div class="card"><b>Dossier tècnic del guia</b><small>Una pàgina per jornada: mapa, horari de control, decisions i pla B.</small></div>'
+        '<div class="card"><b>App del guia · sense cobertura</b><small>Hora límit i decisió de cada punt, retard, mapa desat, plans B i C, SOS amb coordenades i checklist diari. Complementa, no substitueix.</small></div></div>'
+        '<div><div class="card"><b>Garmin inReach</b><small>Missatges de 160 caràcters, previsió i SOS al centre Garmin Response (24 h).</small></div>'
+        '<div class="card"><b>Protocol d’avís</b><small>Inici de jornada · arribada al camp en 30 min · sense avís: el contacte extern actua a +30 i +60 min · SOS sense esperar.</small></div>'
+        '<div class="card"><b>On anar</b><small>Centres de salut a Pelechuco, Hilo Hilo, Curva i Charazani · hospital d’Escoma · La Paz. Telèfons 110 · 165 · 119.</small></div></div></div>',
+        'Dossier tècnic del guia · cap. 8 · app del guia', False)
+
+R_FIN = ('Per acabar: per al client, una travessa exigent però segura, amb alternatives clares; per al guia, una ruta planificada amb fonts contrastades, horaris justificats i decisions escrites. El que falta és el reconeixement de camp. Moltes gràcies; quedo a la vostra disposició per a preguntes.',) + tuple(_O_FIN[1:])
+
+_RORD = [R_COV, R_C1, R_C2, R_C3, R_C4, R_G1, R_G2, R_G3, R_G4, R_G5, R_G6, R_FIN]
+ORI = _RORD
+
 CHOOSER = HEAD.format(title='Presentacions · Andes Wild Trek · Apolobamba', css=CSS + r"""
 body{overflow:auto}.pick{min-height:100%;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:0 auto;padding:48px 24px;color:var(--cream)}
 .pick h1{font-size:clamp(34px,5vw,60px);margin:0 0 .4em}.pick .k{color:var(--gold);font-size:12px}.pick>p{color:#c9d3cb;max-width:640px;line-height:1.5}
@@ -532,7 +636,7 @@ body{overflow:auto}.pick{min-height:100%;display:flex;flex-direction:column;just
 <p>Una presentació per assignatura, d’uns 10 a 15 minuts cadascuna. Dins de la presentació: fletxes o clic per avançar, tecla N per al guió i botó de pantalla completa.</p>
 <div class="two">
 <a href="presentacio-organitzacio.html"><span>Assignatura 1</span><b>Organització d’activitats de muntanya · Escola de senderisme</b><small>Cinc blocs: normativa, màrqueting (públic, DAFO, mercat i comunicació), logística i pressupost, metodologia i entorn laboral amb el cicle de treball.</small><em>""" + f'{len(ORG)} diapositives →' + """</em></a>
-<a href="presentacio-orientacio.html"><span>Assignatura 2</span><b>Orientació, cartografia i planificació</b><small>Zona i fonts, atles cartogràfic, jornades, càlcul d’horaris i de llum, aclimatació, punts de decisió, meteorologia, plans B i C i eines de navegació.</small><em>""" + f'{len(ORI)} diapositives →' + """</em></a>
+<a href="presentacio-orientacio.html"><span>Assignatura 2</span><b>Orientació, cartografia i planificació</b><small>Dues parts: per al client (la travessa, nivell i altitud, el dia a dia i què passa si alguna cosa falla) i per al guia (fonts i atles, horaris i llum, punts de decisió, meteo i navegació, plans B i C, eines i emergència).</small><em>""" + f'{len(ORI)} diapositives →' + """</em></a>
 </div><a class="back" href="treball.html">← Tornar al treball</a></main></body></html>
 """
 
