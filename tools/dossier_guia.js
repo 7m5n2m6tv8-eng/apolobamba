@@ -176,6 +176,12 @@ ${box('Criteri general de retirada', '<p>Abans de deixar cada punt segur, compar
 </section>`;
 
 // Jornades
+// Pla A+ (cap. 10.4 del treball): sortida opcional d'aclimatació el dia 6
+const APLUS = `<div class="planb"><b>Pla A+ · aclimatació a Hilo Hilo (opcional)</b><ul>
+<li><b>Què.</b> Des d’Hilo Hilo (4.010 m), pel camí del dia 7 cap a Agua buena 2, i nit a Hilo Hilo: de +150 a +250 m, 1 h 30–2 h 30 anada i tornada (fins a Agua buena 2 són 4,3 km i +281 m). GPX de la ruta principal.</li>
+<li><b>Quan.</b> Arribada abans de les 12.00, ningú amb símptomes (cap. 7), previsió estable per a la tarda i acord amb el guia local.</li>
+<li><b>Com.</b> Voluntària; la condueix el guia principal amb hora de mitja volta fixada i tornada abans de les 16.40. El guia local es queda al camp. Amb símptomes o canvi de temps, mitja volta.</li>
+<li><b>No.</b> Si s’ha fet servir un dia de reserva per aclimatar-se, si algú ha tingut símptomes els dies 5 o 6, o amb previsió de tempesta.</li></ul></div>`;
 DAYS.forEach((D, i) => {
   const B = (PLANS.b.find(b => b.day === D.day) || {}).ca || [];
   const esc = PLANS.escapes.filter(e => e.days.includes(D.day)).map(e => `${e.ca} (${e.ll[0].toFixed(4).replace('.', ',')}; ${e.ll[1].toFixed(4).replace('.', ',')})`);
@@ -188,6 +194,7 @@ DAYS.forEach((D, i) => {
 <p class="cap">Mapa: OpenTopoMap · © OpenStreetMap i SRTM (CC-BY-SA). Quadrícula UTM 19S cada 1 km. Blau: ruta prevista; taronja: pla B i evacuació (E). GPX: Pimentel_Izan_${GPX_DAY[D.day]}_PlaB_Dia${D.day}.gpx</p>
 ${tbl(['PK', 'Punt', 'Alt.', 'Hora prevista', 'Límit', 'Decisió'], rows, 'ctrl')}
 <div class="planb"><b>Pla B i evacuació</b><ul>${B.map(b => `<li><b>${b[0]}.</b> ${b[1]}</li>`).join('')}</ul>${esc.length ? `<p class="esc">Punts d’evacuació en vehicle: ${esc.join(' · ')}</p>` : ''}</div>
+${D.day === 6 ? APLUS : ''}
 </section>`;
 });
 
