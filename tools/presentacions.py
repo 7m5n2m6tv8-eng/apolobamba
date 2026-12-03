@@ -179,7 +179,7 @@ def cover(subject, lead, focus):
     return (f'<div class="bg" style="background-image:url(assets/apolobamba-landscape.webp)"></div><div class="over">'
             f'<p class="k">Treball TD2 · Tècnic esportiu en mitja muntanya</p><span class="subj">{subject}</span>'
             f'<h1>Andes Wild Trek<br>Apolobamba</h1><p style="font-size:1.2em;margin-top:.7em;max-width:62%">{lead}</p>'
-            f'<div class="stat"><div><span>Autor</span><br><b>Izan Pimentel Pérez</b></div><div><span>Data</span><br><b>Novembre de 2026</b></div>'
+            f'<div class="stat"><div><span>Autor</span><br><b>Izan Pimentel Pérez</b></div><div><span>Data</span><br><b>Desembre de 2026</b></div>'
             f'<div><span>Avui</span><br><b>{focus}</b></div><div><span>Travessa</span><br><b>Pelechuco → Charazani</b></div></div></div>')
 
 
@@ -600,15 +600,23 @@ R_G4 = ('Meteo i navegació. La previsió es mira 48 i 24 hores abans, cada mat�
         '<div class="card"><b>Declinació</b><small>≈ 9,8° O (NOAA, 20/06/2027): azimut magnètic = vertader + 9,8°.</small></div></div></div>',
         'Bloc 06 · cap. 10 · annex E · Atles', False)
 
-R_G5 = ('Les alternatives. Cada jornada té un pla B: el dia 7, mitja volta i 4×4 per la pista; el dia 8, una baixada alternativa a les Mil Corbes pel sud del Pas 5 o nit a Quellwa Cota; el dia 10, final a Curva. I si abans de sortir el pas està tancat o hi ha conflicte miner, el pla C: quatre etapes per l’Akamani, sortint de Curva, amb un màxim de 4.661 metres. Tots tenen GPX; el pla C s’ha de reconèixer.',
-        '<p class="k">00 · Per al guia · plans B i C</p><h2>Un pla B cada dia i una ruta C completa.</h2><div class="cols">'
-        '<div><div class="card"><b>Dia 7 · Pas Sunchulli</b><small>Hora límit 14.40; si no, mitja volta i 4×4 per la pista Hilo Hilo–Sorapata. Amb neu dura o gel, no es creua.</small></div>'
-        '<div class="card"><b>Dia 8 · Mil Corbes</b><small>Baixada pel sud del Pas 5 (2,9 km, −600 m, ≈200 m sense cartografiar), nit a Quellwa Cota o tornada al Campament 2.</small></div>'
-        '<div class="card"><b>Dia 10 · Curva</b><small>Decisió a les 11.10; sense pont confirmat, final a Curva.</small></div>'
-        '<p class="mini" style="margin-top:.5em">≈36 % del camí per pistes mineres: sortida en vehicle gairebé sempre.</p></div>'
+R_G5 = ('Els plans. El pla A és el programa del dossier, amb les hores de control de cada jornada. El pla A+ és un extra opcional: el dia 6 arribem d’hora a Hilo Hilo; si ningú té símptomes, fa bon temps i hi som abans de migdia, fem una sortida curta per l’inici del camí del dia 7, cap a Agua buena 2, pujant entre 150 i 250 metres i tornant a dormir a Hilo Hilo: pujar alt i dormir baix, i de pas reconeixem amb llum el tram del dia del pas. Cada jornada té un pla B: el dia 7, mitja volta i 4×4 per la pista; el dia 8, baixada alternativa o nit a Quellwa Cota; el dia 10, final a Curva. I el pla C, si abans de sortir el pas està tancat o hi ha conflicte miner: quatre etapes per l’Akamani, sortint de Curva. Tots els plans tenen GPX.',
+        '<p class="k">00 · Per al guia · plans A, A+, B i C</p><h2>Què fem si va bé, si va justos i si no es pot passar.</h2><div class="cols">'
+        '<div><div class="card"><b>A · Programa previst</b><small>Les sis jornades del dossier (cap. 4), amb hores de control i llum de reserva. GPX de la ruta principal.</small></div>'
+        '<div class="card"><b>A+ · Dia 6, aclimatació a Hilo Hilo</b><small>Jornada curta (2–3 h). Si s’hi arriba abans de les 12.00, sense símptomes i amb bon temps: sortida cap a Agua buena 2 (+150–250 m, 1 h 30–2 h 30 anada i tornada) i nit a 4.010 m. Pujar alt, dormir baix, i reconeixement del tram del dia 7.</small></div>'
+        '<div class="card"><b>B · Un per jornada</b><small>Dia 7: 14.40 al Pas Sunchulli o mitja volta i 4×4 Hilo Hilo–Sorapata · Dia 8: baixada pel sud del Pas 5 o nit a Quellwa Cota · Dia 10: 11.10 a Curva o final amb vehicle.</small></div></div>'
         '<div><table class="c"><tr><th>Pla C</th><th>Recorregut</th><th>Km</th><th>Hores</th></tr><tr><td>C1</td><td>Curva → Cañisaya</td><td>5,2</td><td>2–3</td></tr><tr class="w"><td>C2</td><td>→ Pas d’Akamani (4.661 m) → Incacancha</td><td>10,0</td><td>6–8</td></tr><tr><td>C3</td><td>→ Pas Lorisani → Huayrapata</td><td>12,1</td><td>6–8</td></tr><tr><td>C4</td><td>→ Pas de Chatalayo → Charazani</td><td>7,3</td><td>4–5</td></tr></table>'
-        '<div class="card" style="margin-top:.6em"><b>Quan s’activa</b><small>Abans de sortir (pas tancat, conflicte miner, sense permisos) o des d’Incacancha. Mateix preu. Traçat OSM i SRTM (±10 %), per reconèixer.</small></div></div></div>',
-        'Bloc 06 · cap. 10.4–10.6 · GPX dels plans B i C', False)
+        '<div class="card" style="margin-top:.6em"><b>Quan s’activa el C</b><small>Abans de sortir (pas tancat, conflicte miner, sense permisos) o des d’Incacancha. Mateix preu. Traçat OSM i SRTM (±10 %), per reconèixer.</small></div></div></div>',
+        'Dossier tècnic · cap. 4 i 5 · GPX de tots els plans', False)
+
+R_G7 = ('La logística. Tres nits d’hotel a La Paz, una d’allotjament local a Pelechuco, cinc en tenda i l’última a Charazani. Els trasllats són en 4×4: unes dotze hores fins a Pelechuco per Escoma i Ulla Ulla, la recollida a Curva sempre contractada, i set o vuit hores de Charazani a La Paz. Les carreteres es consulten a l’ABC i amb els transportistes 48 i 24 hores abans. L’operador local porta tendes, cuina, mules i arrier. I si un client vol o ha de deixar la travessa, no l’acompanyo jo: el guia principal no deixa mai el grup. Baixa amb el guia local o el de suport fins al punt d’evacuació en vehicle de la jornada, que són al dossier amb coordenades, i l’operador el porta a La Paz. Si és per salut, s’activa el protocol d’emergència.',
+        '<p class="k">00 · Per al guia · logística i abandonaments</p><h2>On dormim, com ens movem i què fem si algú plega.</h2><div class="cols">'
+        '<div><table class="c"><tr><th>Dies</th><th>Allotjament</th><th>Transport</th></tr><tr><td>1–3</td><td>Hotel La Paz, ≈3.650 m</td><td>Recollida a El Alto (LPB)</td></tr><tr><td>4</td><td>Allotjament local, Pelechuco</td><td>4×4 ≈12 h per Escoma i Ulla Ulla</td></tr><tr><td>5–9</td><td>Tenda (5 nits), 4.010–4.700 m</td><td>Mules i arrier</td></tr><tr><td>10</td><td>Allotjament local, Charazani</td><td>Recollida contractada a Curva</td></tr><tr><td>11</td><td>—</td><td>Charazani → La Paz, 7–8 h</td></tr></table>'
+        '<p class="mini" style="margin-top:.5em">Carreteres: ABC i transportistes 48 h i 24 h abans de cada trasllat. Operador: tendes, cuina, aigua, mules i vehicles.</p></div>'
+        '<div><div class="card"><b>Si un client deixa la travessa</b><small>L’acompanya el guia local o el de suport (≥10 clients). El guia principal es queda amb el grup. L’operador envia el vehicle i el porta a La Paz. Per salut: protocol d’emergència.</small></div>'
+        '<div class="card"><b>Sortides en vehicle per jornada</b><small>D5–6: Hilo Hilo · D7: Hilo Hilo o Sunchully (pista a Sorapata) · D8: Sunchully o Quellwa Cota · D9: Cañisaya (pista a 600 m del Campament 3) · D10: Cañisaya o Curva.</small></div>'
+        '<div class="card"><b>Dies de reserva</b><small>2 dies per a temps, neu o carretera tallada. Si no es fan servir, el servei acaba el dia 11.</small></div></div></div>',
+        'Dossier tècnic · cap. 3, 4 i 9 · coordenades a cada jornada', False)
 
 R_G6 = ('Les eines. La base és l’atles imprès i la brúixola; el GPS porta els GPX de tots els plans. Per al guia que hagi de portar la ruta hi ha el dossier tècnic, amb una pàgina per jornada, i una app que funciona sense cobertura: hora límit i decisió de cada punt, mapa desat, plans B i C i una pantalla SOS amb coordenades. Les emergències passen pel Garmin inReach: avís en arribar al camp, i si falta, el contacte extern actua als trenta i als seixanta minuts; el SOS va al centre de Garmin. Hi ha centres de salut a Pelechuco, Hilo Hilo, Curva i Charazani, i l’hospital d’Escoma.',
         '<p class="k">00 · Per al guia · eines i emergència</p><h2>Mapa, brúixola, GPS, app i un pla d’emergència.</h2><div class="cols">'
@@ -622,7 +630,7 @@ R_G6 = ('Les eines. La base és l’atles imprès i la brúixola; el GPS porta e
 
 R_FIN = ('Per acabar: per al client, una travessa exigent però segura, amb alternatives clares; per al guia, una ruta planificada amb fonts contrastades, horaris justificats i decisions escrites. El que falta és el reconeixement de camp. Moltes gràcies; quedo a la vostra disposició per a preguntes.',) + tuple(_O_FIN[1:])
 
-_RORD = [R_COV, R_C1, R_C2, R_C3, R_C4, R_G1, R_G2, R_G3, R_G4, R_G5, R_G6, R_FIN]
+_RORD = [R_COV, R_C1, R_C2, R_C3, R_C4, R_G1, R_G2, R_G3, R_G4, R_G5, R_G7, R_G6, R_FIN]
 ORI = _RORD
 
 CHOOSER = HEAD.format(title='Presentacions · Andes Wild Trek · Apolobamba', css=CSS + r"""
